@@ -103,6 +103,7 @@ link "$DOTFILES/config/starship.toml" "$HOME/.config/starship.toml"
 link "$DOTFILES/config/brave-flags.conf" "$HOME/.config/brave-flags.conf"
 link "$DOTFILES/config/pacman"       "$HOME/.config/pacman"
 link "$DOTFILES/home/.zshrc"         "$HOME/.zshrc"
+link "$DOTFILES/home/.zprofile"      "$HOME/.zprofile"
 
 # ─── polybar scripts ─────────────────────────────────────────────────────────
 
