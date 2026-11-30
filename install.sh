@@ -143,6 +143,9 @@ sudo systemctl enable --now power-profiles-daemon || warn "Could not enable powe
 # Ajustes del sistema: wifi sin iwd, zram, límites de logs, caché de pacman, logs de Docker
 sudo bash "$DOTFILES/system/optimize.sh"
 
+# Modo server: server.target + comando `modo` + entrada "Arch Linux (server)" en GRUB
+sudo bash "$DOTFILES/system/server-mode.sh"
+
 # ─── Shell ───────────────────────────────────────────────────────────────────
 
 section "Setting zsh as default shell"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Modo server (sin escritorio, sin bluetooth)
+Documentation=file:///home/drtino/dotfiles/system/server-mode.sh
+Requires=multi-user.target
+After=multi-user.target
+# Apaga lo que no hace falta cuando la compu es server.
+# multi-user.target ya levanta sshd, docker y tailscaled.
+Conflicts=display-manager.service lightdm.service bluetooth.service bluetooth.target
+AllowIsolate=yes

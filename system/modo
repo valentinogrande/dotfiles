@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Cambia la compu entre modo server y modo escritorio.
+#   modo server    -> sin escritorio ni bluetooth (cierra la sesión gráfica!)
+#   modo desktop   -> vuelve al escritorio
+#   modo           -> muestra el modo actual
+set -euo pipefail
+actual() { systemctl is-active -q server.target && echo server || echo desktop; }
+case "${1:-}" in
+  server)
+    if [[ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]]; then
+      read -rp "Esto cierra la sesión gráfica y todo lo abierto. ¿Seguir? [s/N] " r
+      [[ $r == [sS] ]] || exit 1
+    fi
+    sudo systemctl isolate server.target ;;
+  desktop)
+    sudo systemctl isolate graphical.target
+    sudo systemctl start bluetooth.service 2>/dev/null || true ;;
+  ""|status)
+    echo "Modo actual: $(actual) (al arrancar: $(systemctl get-default))" ;;
+  *) echo "Uso: modo [server|desktop|status]" >&2; exit 2 ;;
+esac
